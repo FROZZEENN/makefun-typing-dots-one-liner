@@ -1,7 +1,10 @@
-"""Write this entry's one line to /output/entry.txt."""
+"""Emit a one-line vignette about a typing indicator that never resolves.
+The line is written to /output/entry.txt, falling back to ./output/ locally.
+"""
 
 import os
 
+# Concrete leftovers (fries for two) carry the disappointment better than stating it.
 LINE = "The dots vanished, so now I'm eating the fries I bought for two and rehearsing 'no worries!' like it isn't a hostage note."
 
 

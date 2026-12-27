@@ -6,6 +6,11 @@
 
 A tiny deterministic program that writes one line (at most 140 characters) about watching typing dots disappear to /output/entry.txt.
 
+## How it works
+
+The whole entry lives in one string constant in `main.py`; running it creates `/output` if needed and writes that line with a trailing newline to `/output/entry.txt`.
+When `/output` cannot be written, the same line lands in `./output/entry.txt` instead, which is what you will see when trying it locally.
+
 ## Run it
 
 ```sh

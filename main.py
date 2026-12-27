@@ -8,18 +8,25 @@ import os
 LINE = "The dots vanished, so now I'm eating the fries I bought for two and rehearsing 'no worries!' like it isn't a hostage note."
 
 
+def write_entry_file(destination: str, content: str) -> None:
+    """Create the destination folder if needed, then store one line there."""
+    folder = os.path.dirname(destination)
+    if folder:
+        os.makedirs(folder, exist_ok=True)
+    with open(destination, "w", encoding="utf-8") as stream:
+        stream.write(content + "\n")
+
+
 def main() -> None:
-    out_dir = "/output"
     try:
-        os.makedirs(out_dir, exist_ok=True)
-        path = os.path.join(out_dir, "entry.txt")
-        with open(path, "w", encoding="utf-8") as fh:
-            fh.write(LINE + "\n")
+        # Judging runs expect the result at /output/entry.txt.
+        write_entry_file(os.path.join("/output", "entry.txt"), LINE)
     except OSError:
-        os.makedirs("output", exist_ok=True)
-        with open(os.path.join("output", "entry.txt"), "w", encoding="utf-8") as fh:
-            fh.write(LINE + "\n")
+        # Local fallback: if /output cannot be created or written,
+        # place the identical file in ./output/ so the run still succeeds.
+        write_entry_file(os.path.join("output", "entry.txt"), LINE)
 
 
 if __name__ == "__main__":
+    # Running the script directly writes the vignette line once.
     main()

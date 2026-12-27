@@ -10,6 +10,8 @@ A tiny deterministic program that writes one line (at most 140 characters) about
 
 The whole entry lives in one string constant in `main.py`; running it creates `/output` if needed and writes that line with a trailing newline to `/output/entry.txt`.
 When `/output` cannot be written, the same line lands in `./output/entry.txt` instead, which is what you will see when trying it locally.
+To revise the vignette, replace the `LINE` value in `main.py` while staying under the length cap.
+Look in `output/entry.txt` after a local run if the `/output` copy is absent.
 
 ## Run it
 
